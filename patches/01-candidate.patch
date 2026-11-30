@@ -1,0 +1,19 @@
+diff --git a/src/banking_lab/sepa.py b/src/banking_lab/sepa.py
+--- a/src/banking_lab/sepa.py
++++ b/src/banking_lab/sepa.py
+@@ -1,6 +1,15 @@
++import hashlib
++
+ from defusedxml.ElementTree import fromstring
+ 
++from banking_lab.banking import sample_accounts
++
+ 
+ def parse_sepa_message_id(xml: str) -> str | None:
+     document = fromstring(xml, forbid_dtd=True)
+     return document.findtext("{*}CstmrCdtTrfInit/{*}GrpHdr/{*}MsgId")
++
++
++def debtor_name(iban: str) -> str | None:
++    account = sample_accounts().get(iban)
++    return account.holder_name if account else None

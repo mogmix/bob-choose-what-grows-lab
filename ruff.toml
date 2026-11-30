@@ -1,0 +1,26 @@
+line-length = 88
+output-format = "concise"
+target-version = "py314"
+src = ["src", "tests"]
+
+[lint]
+select = [
+    "E", "F",      # pycodestyle errors, pyflakes
+    "I",           # import sorting
+    "UP",          # pyupgrade — replaces the standalone tool
+    "B",           # bugbear
+    "S",           # bandit (security)
+    "SIM", "RET", "C4",
+    "ANN",         # annotations
+    "PGH",         # blanket-suppression bans
+    "DTZ", "N", "A", "TID", "RUF",
+]
+ignore = [
+    "E501",     # line length is the formatter's job
+    "S101",     # assert — pytest depends on it
+    "COM812",   # trailing comma — conflicts with ruff format
+    "ANN401",   # explicit Any
+]
+
+[lint.per-file-ignores]
+"tests/**" = ["S101", "ANN"]

@@ -1,0 +1,7 @@
+/.bob/mcp.json
+.venv/
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+dist/
+.DS_Store
